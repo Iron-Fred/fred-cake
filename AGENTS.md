@@ -1,0 +1,10 @@
+# Fred’s Cake — flux de livraison local
+
+Pour toute demande de modification du code de Fred’s Cake, appliquer ce flux dans le fil où Fred a demandé la modification, sauf instruction contraire.
+
+- Récupérer main depuis Iron-Fred/fred-cake, préserver les travaux locaux et créer une branche dédiée. Modifier et tester le code. Pousser la branche et ouvrir une PR vers main avec les résultats des vérifications.
+- Laisser la fusion à Fred ou à son équipe. Donner le lien de la PR et attendre la fusion dans le même fil. Utiliser gh event listen pour les changements d’état de la PR et contrôler son état avec gh pr view dès le début, après chaque événement et à la reprise du fil. Une PR fermée sans fusion termine le flux. Si le fil a été interrompu, reprendre à la vérification de la PR.
+- Après confirmation du merge, actualiser main et vérifier le commit fusionné. Enchaîner directement avec la mise en ligne dans Sites, sans nouvelle demande de validation. Appliquer les instructions du plugin Sites pour le projet appgprj_6b26ebaf82048191b5df63d29b0cdd60.
+- Vérifier les versions et déploiements Sites avant toute action. Comparer les sources Sites à la base GitHub de la PR et à main. Préserver les modifications indépendantes, signaler tout conflit ou changement supplémentaire qui demanderait une décision. Ne pas publier de contenu étranger à la demande. Réutiliser la version correspondante si elle existe déjà.
+- Compiler, synchroniser les sources avec le dépôt Sites, vérifier que les fichiers suivis correspondent au code fusionné, enregistrer la version puis la déployer auprès de l’audience actuelle. Éviter les déploiements en double. Vérifier le statut final puis le résultat sur https://fredcake.fr. Donner le lien de la PR, la version et le résultat. Utiliser la base de production seulement pour les vérifications en lecture, hors migrations explicitement prévues par la modification.
+- Sur ce Mac, utiliser ~/.local/bin/gh et les exécutables Git et Node autonomes de Codex si les outils système sont indisponibles. Le serveur local tourne sur 127.0.0.1:5173 avec une base D1 locale.
