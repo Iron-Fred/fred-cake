@@ -28,19 +28,30 @@
 .newsletter-fab {
   position: fixed;
   z-index: 10;
-  right: max(16px, env(safe-area-inset-right));
-  bottom: calc(16px + env(safe-area-inset-bottom));
+  right: max(24px, env(safe-area-inset-right));
+  bottom: calc(24px + env(safe-area-inset-bottom));
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 48px;
-  padding: 0 18px;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 22px 0 7px;
   border: 1px solid var(--cream);
   border-radius: 999px;
-  background: var(--wine);
+  background: #922944;
   color: white;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
-  box-shadow: 0 3px 14px #32262640;
+  box-shadow: 0 5px 16px #38132045, 0 1px 3px #38132033;
 }
-.newsletter-fab:hover { background: #572b2d }
+.newsletter-fab svg {
+  box-sizing: content-box;
+  padding: 7px;
+  border-radius: 50%;
+  background: #ffefd6;
+  color: #87263d;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .newsletter-fab { transition: transform .18s }
+  .newsletter-fab:hover { transform: translateY(-2px) }
+  .newsletter-fab:active { transform: scale(.97) }
+}

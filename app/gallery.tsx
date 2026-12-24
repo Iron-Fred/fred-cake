@@ -30,8 +30,11 @@ function NewsletterFab(){
  if(!visible)return null;
  return <a className="newsletter-fab" href={formUrl} target="_blank" rel="noopener noreferrer"
   aria-label="S’abonner à la newsletter sur Brevo (nouvel onglet)">
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
-   <rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/>
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+   strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+   <path d="M5 11Q3 7 9 6Q8 3 13 1Q12 4 16 5Q19 6 18 8Q21 9 19 12M9 6q3 1 6 0M6 10q5 1 12-2"/>
+   <path d="M2 10v10q0 2 2 2h16q2 0 2-2V10L12 16Z" fill="#ffefd6"/>
+   <path d="m3 21 7-6m11 6-7-6"/>
   </svg>
   S’abonner
  </a>;
