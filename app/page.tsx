@@ -3,6 +3,33 @@ import {useState,useEffect} from 'react';
 import {items,photo,photosFor,type PhotoSets,categories,type Creation,type CreationDetails} from './creations';
 import {formUrl} from './newsletter-config';
 const instagram='https://www.instagram.com/frederic.tresalmauroz/';
+function NewsletterFab(){
+ const [visible,setVisible]=useState(false);
+ useEffect(()=>{
+  const grid=document.querySelector('.gallery-grid');
+  const videos=document.getElementById('videos');
+  if(!grid||!videos||new URLSearchParams(location.search).has('desinscription'))return;
+  let inGallery=false, inVideos=false;
+  const observer=new IntersectionObserver(entries=>{
+   for(const entry of entries){
+    if(entry.target===grid)inGallery=entry.isIntersecting;
+    if(entry.target===videos)inVideos=entry.isIntersecting;
+   }
+   setVisible(inGallery&&!inVideos);
+  });
+  observer.observe(grid);
+  observer.observe(videos);
+  return ()=>observer.disconnect();
+ },[]);
+ if(!visible)return null;
+ return <a className="newsletter-fab" href={formUrl} target="_blank" rel="noopener noreferrer"
+  aria-label="S’abonner à la newsletter sur Brevo (nouvel onglet)">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+   <rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/>
+  </svg>
+  S’abonner
+ </a>;
+}
 export default function Home(){
  const [category,setCategory]=useState('Toutes');
  const [active,setActive]=useState<string|null>(null);
@@ -33,6 +60,7 @@ export default function Home(){
  return <>
  <header className="header"><a href="#" className="wordmark"><span>Fred's <em>cake</em></span></a><nav aria-label="Navigation principale"><a href="#creations">Créations</a><a href="#videos">Vidéos</a><a href="#newsletter">Newsletter</a>{admin&&<a href="/admin">Administration</a>}</nav><a className="nav-cta" href="#newsletter">S’abonner</a></header>
  <main>
+ {!activeItem&&<NewsletterFab/>}
  <section className="hero"><div className="hero-copy"><p className="eyebrow"><span/> PÂTISSERIE MAISON</p><h1>La gourmandise,<br/> <em>en création.</em></h1><p className="intro">Des tartes de saison, des entremets et des illusions gourmandes. Un carnet de pâtisserie à partager, au fil des envies et des saveurs.</p><a className="primary" href="#creations">Découvrir mes créations</a></div><div className="hero-photo"><img src={photo('2606')} alt="Tarte aux pêches et framboises, au bord de l’eau"/><div className="hero-caption">Tarte aux fruits <span>Création maison</span></div></div></section>
  <section className="gallery section" id="creations"><div className="section-head"><div><p className="eyebrow">LE CARNET GOURMAND</p><h2>Mes créations</h2></div><p>Un regard sur mes réalisations, des classiques aux créations plus inattendues.</p></div>
  <div className="filters" aria-label="Filtrer les créations">{['Toutes',...categoryOptions.filter(c=>allItems.some(i=>i.cat===c))].map(c=><button key={c} className={category===c?'selected':''} aria-pressed={category===c} onClick={()=>{setCategory(c);setActive(null)}}>{c}</button>)}</div>
