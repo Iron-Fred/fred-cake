@@ -1,8 +1,9 @@
+import {readCreations} from '../../catalog';
 import {env} from 'cloudflare:workers';
 import {isAdmin} from '../../admin-auth';
 import {items,MAX_PHOTOS} from '../../creations';
 import {getCategories} from '../../category-store';
-import {getPhotoSets,photoBytes,storePhoto} from '../../photo-store';
+import {photoBytes,storePhoto} from '../../photo-store';
 export const dynamic='force-dynamic';
 const headers={'Cache-Control':'private, no-store'};
 const validText=(title:unknown,comment:unknown)=>typeof title==='string'&&title.trim().length>0&&title.length<=120&&typeof comment==='string'&&comment.length<=2500;
@@ -10,11 +11,7 @@ const fail=(error:string,status=400)=>Response.json({error},{status,headers});
 export async function GET(){
  try{
   if(!env.DB)throw Error();
-  const {results}=await env.DB!.prepare('SELECT id,title,comment,category FROM creation_details').all<{id:string,title:string,comment:string,category:string|null}>();
-  const {results:uploads}=await env.DB!.prepare('SELECT id,title,category,comment FROM uploaded_creations ORDER BY created_at DESC').all<{id:string,title:string,category:string,comment:string}>();
-  const details=Object.fromEntries([...results.filter(r=>items.some(i=>i.id===r.id)),...uploads].map(r=>[r.id,{title:r.title,comment:r.comment,cat:r.category||items.find(i=>i.id===r.id)?.cat||'Autres'}]));
-  const extra=uploads.map(r=>({id:r.id,title:r.title,cat:r.category,pos:'50% 50%'}));
-  return Response.json({details,extra,photos:await getPhotoSets(),categories:await getCategories(),isAdmin:await isAdmin()},{headers});
+  return Response.json({...await readCreations(),categories:await getCategories(),isAdmin:await isAdmin()},{headers});
  }catch{return fail('Les créations ne sont pas disponibles pour le moment.',503);}
 }
 export async function POST(request:Request){
