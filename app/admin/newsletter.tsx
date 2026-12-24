@@ -1,0 +1,4 @@
+import {formUrl,rssUrl} from '../newsletter-config';
+export default function NewsletterSettings(){
+ return <section className="category-panel"><div><h2>Newsletter</h2><p>Inscriptions et désinscriptions gérées par Brevo.</p><p>Liste : Abonnés fred’s cake (n° 3)</p><p>Expéditeur : contact@fredcake.fr</p></div><div><div className="admin-actions"><a className="primary" href={formUrl} target="_blank" rel="noopener noreferrer">Tester l’inscription</a><a className="outline" href="https://app.brevo.com/contact/list-listing" target="_blank" rel="noopener noreferrer">Gérer mes abonnés</a></div><p style={{marginTop:12}}>Flux des nouvelles créations : <a className="rss-link" href={rssUrl} target="_blank" rel="noopener noreferrer">fredcake.fr/rss.xml</a></p><p>Les emails automatiques restent à programmer dans Brevo après l’ouverture publique du site.</p></div></section>
+}
