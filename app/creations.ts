@@ -19,3 +19,10 @@ export type Creation = {id:string;title:string;cat:string;pos:string};
 export type PhotoSets = Record<string,string[]>;
 export const photosFor = (id:string, sets:PhotoSets):string[] => sets[id]?.length ? sets[id] : [id];
 export const MAX_PHOTOS = 10;
+
+export function creationPath({title,id}: Pick<Creation,'title'|'id'>) {
+  const slug = title.toLowerCase().replace(/œ/g,'oe').replace(/æ/g,'ae')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-')
+    .slice(0,80).replace(/^-|-$/g,'') || 'creation';
+  return '/creations/'+slug+'-'+id;
+}

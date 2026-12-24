@@ -3,7 +3,11 @@ import { runWithConnectorBinding } from "../lib/connector-context";
 import type { ConnectorBinding } from "../lib/connector-contract.mjs";
 
 const worker = {
-  fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
+  async fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
+    const url = new URL(request.url);
+    if (url.hostname === "www.fredcake.fr" && ["GET","HEAD"].includes(request.method)) {
+      return Response.redirect("https://fredcake.fr" + url.pathname + url.search, 308);
+    }
     let binding = ctx.props?.CONNECTORS;
     // Local preview emulates the same request-scoped capability. This branch and
     // the auxiliary service binding are absent from production builds.
@@ -23,7 +27,14 @@ const worker = {
         },
       };
     }
-    return runWithConnectorBinding(binding, () => handler.fetch(request, env, ctx));
+    const response = await runWithConnectorBinding(binding, () => handler.fetch(request, env, ctx));
+    if (/^\/(admin|api)(\/|$)/.test(url.pathname) && url.pathname !== "/api/photo" ||
+        url.searchParams.has("desinscription")) {
+      const result = new Response(response.body, response);
+      result.headers.set("X-Robots-Tag", "noindex");
+      return result;
+    }
+    return response;
   },
 };
 
